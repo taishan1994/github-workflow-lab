@@ -20,6 +20,16 @@ git log -1 --format=%B | git interpret-trailers --parse
 
 本地命令只能确认提交对象中的元数据。推送后还要打开 GitHub commit 页面，核对账号链接。
 
+## 检查推送目标
+
+```bash
+git remote -v
+git branch --show-current
+git status --short
+```
+
+推送前核对远端地址和当前分支，避免把练习提交推到其他项目。上述命令不会打印访问令牌，但分享输出前仍应检查远端 URL 是否含有凭据。
+
 ## 合并后
 
 检查默认分支保留的最终提交，尤其是 squash 合并后的提交说明。不要仅凭 PR 标题、评论或分支提交就认定作者归属已生效。
